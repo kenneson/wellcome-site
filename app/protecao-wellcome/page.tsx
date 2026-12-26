@@ -6,7 +6,8 @@ export const metadata: Metadata = {
 };
 
 const benefits = [
-  'Aprovação do anfitrião antes do pagamento em eventos moderados.',
+  'Vaga reservada após a confirmação do pagamento, enquanto o anfitrião analisa a inscrição.',
+  'Devolução integral se o anfitrião recusar a inscrição.',
   'Registro verificável de pagamento, cancelamento e eventual reembolso.',
   'Saldo do anfitrião retido até 24 horas depois do evento.',
   'Expiração automática de vagas não pagas e promoção por ordem da lista de espera.',

@@ -38,7 +38,8 @@ const sections = [
     title: '5. Participantes',
     paragraphs: [
       'Ao solicitar ou confirmar participação em um evento, você deve observar as regras, horários, endereço, política de acesso, preço, itens inclusos e demais condições divulgadas pelo anfitrião.',
-      'Em eventos com aprovação, o anfitrião decide primeiro. Somente depois da aprovação o participante recebe o prazo indicado no aplicativo para pagar. Se o prazo expirar, a inscrição deixa de ocupar vaga e a próxima pessoa da lista de espera pode ser promovida.',
+      'Em eventos pagos, o participante paga dentro do prazo indicado no aplicativo para reservar a vaga. Se o prazo expirar sem pagamento, a inscrição deixa de ocupar vaga e a próxima pessoa da lista de espera pode ser promovida.',
+      'Em eventos pagos com aprovação, o pagamento vem antes da decisão do anfitrião. Depois da confirmação do pagamento, a vaga fica reservada enquanto o anfitrião analisa a inscrição, e o ingresso só é liberado com a aprovação. Se o anfitrião recusar, ou se o participante cancelar antes da aprovação, o valor pago é devolvido integralmente.',
       'Você deve agir com respeito, boa-fé e segurança durante a experiência. Condutas ofensivas, discriminatórias, violentas, fraudulentas, assediadoras ou que coloquem outras pessoas em risco podem levar à remoção do evento, suspensão da conta e comunicação às autoridades competentes quando necessário.',
     ],
   },
@@ -117,7 +118,7 @@ export default function TermsOfUsePage() {
         <p className="eyebrow">TERMOS DE USO</p>
         <h1 id="terms-title">Regras para usar a Wellcome com segurança e clareza.</h1>
         <p>
-          Última atualização: 23 de agosto de 2026. Este documento descreve as condições de uso da plataforma Wellcome por participantes, anfitriões e visitantes.
+          Última atualização: 26 de dezembro de 2026. Este documento descreve as condições de uso da plataforma Wellcome por participantes, anfitriões e visitantes.
         </p>
       </section>
 
