@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     }
 
     if (!emailPattern.test(email) || !validIntents.has(intent)) {
-      return NextResponse.json({ message: 'Informe um e-mail valido para entrar na lista.' }, { status: 400 });
+      return NextResponse.json({ message: 'Informe um e-mail válido para entrar na lista.' }, { status: 400 });
     }
 
     const supabaseUrl = process.env.SUPABASE_URL;
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
     if (!supabaseUrl || !serviceRoleKey) {
       console.error('Waitlist is missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.');
-      return NextResponse.json({ message: 'A lista esta sendo preparada. Tente novamente em alguns minutos.' }, { status: 503 });
+      return NextResponse.json({ message: 'A lista está sendo preparada. Tente novamente em alguns minutos.' }, { status: 503 });
     }
 
     const response = await fetch(`${supabaseUrl}/rest/v1/waitlist_signups`, {
@@ -38,13 +38,18 @@ export async function POST(request: Request) {
       cache: 'no-store',
     });
 
+    // O e-mail já está na lista: para a pessoa, o resultado é o mesmo.
+    if (response.status === 409) {
+      return NextResponse.json({ accepted: true });
+    }
+
     if (!response.ok) {
       console.error('Waitlist signup failed:', await response.text());
-      return NextResponse.json({ message: 'Nao foi possivel registrar seu e-mail agora. Tente novamente.' }, { status: 502 });
+      return NextResponse.json({ message: 'Não foi possível registrar seu e-mail agora. Tente novamente.' }, { status: 502 });
     }
 
     return NextResponse.json({ accepted: true }, { status: 201 });
   } catch {
-    return NextResponse.json({ message: 'Nao foi possivel processar sua solicitacao.' }, { status: 400 });
+    return NextResponse.json({ message: 'Não foi possível processar sua solicitação.' }, { status: 400 });
   }
 }

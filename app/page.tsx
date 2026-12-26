@@ -1,140 +1,137 @@
 import Image from 'next/image';
+import { HostSimulator } from './components/host-simulator';
+import { Phone } from './components/phone';
+import { Steps } from './components/steps';
+import { StoreLinks } from './components/store-links';
 import { WaitlistForm } from './components/waitlist-form';
+import { appStoreUrl, isLaunched, playStoreUrl, supportEmail } from './lib/site';
 
-const howItWorks = [
-  ['01', 'Escolha a sua cena', 'Encontre mesas, menus e pessoas que combinam com a sua vontade de sair do comum.'],
-  ['02', 'Confirme o encontro', 'Reserve sua vaga e receba tudo o que precisa saber para chegar, participar e aproveitar.'],
-  ['03', 'Guarde a historia', 'Viva uma noite boa de contar e descubra novas experiencias sempre que quiser.'],
+const hostFeatures = [
+  ['Seu cardápio, seu preço', 'Monte os pratos, escolha a data e diga quantas pessoas cabem. O app guarda o rascunho enquanto você decide.'],
+  ['Você escolhe quem entra', 'Aceite inscrições na hora ou aprove uma por uma, com perguntas e restrições alimentares à vista.'],
+  ['Check-in pela câmera', 'Leia o QR Code de cada convidado na chegada. Nada de lista no papel.'],
+];
+
+const questions = [
+  ['o anfitrião não aceitar minha inscrição?', 'O valor pago volta inteiro, pelo mesmo meio de pagamento.'],
+  ['eu precisar cancelar?', 'Com 7 dias ou mais de antecedência, a devolução é integral. Com menos de 7 dias, é de metade do valor. Se o anfitrião ainda não aprovou, é sempre integral.'],
+  ['o anfitrião cancelar?', 'Todo mundo que pagou recebe a devolução integral.'],
+  ['a mesa já estiver cheia?', 'Você entra na lista de espera, sem pagar nada. Quando abre uma vaga, a fila anda por ordem de chegada.'],
+  ['eu não puder comer alguma coisa?', 'Anote no perfil e o anfitrião vê junto com a sua inscrição. Cada evento informa quais adaptações aceita.'],
+  ['alguém passar do limite?', 'Denuncie o evento, a conversa ou a avaliação e bloqueie a pessoa. Quem cobra pela mesa passa por verificação de identidade.'],
 ];
 
 export default function Home() {
   return (
-    <main>
-      <section className="hero-section" aria-labelledby="hero-title">
-        <Image
-          src="/images/hero-table.png"
-          alt="Pessoas compartilhando uma refeicao em uma mesa ao ar livre"
-          fill
-          priority
-          sizes="100vw"
-          className="hero-image"
-        />
-        <div className="hero-scrim" aria-hidden="true" />
+    <main id="inicio">
+      <section className="hero" aria-labelledby="hero-title">
         <header className="site-header shell">
-          <a className="wordmark" href="#inicio" aria-label="Wellcome, inicio">wellcome<span>.</span></a>
-          <nav className="site-nav" aria-label="Navegacao principal">
+          <a className="wordmark" href="#inicio" aria-label="Wellcome, início">
+            <Image src="/images/logo-mark.svg" alt="" width={34} height={34} unoptimized />
+            wellcome
+          </a>
+          <nav className="site-nav" aria-label="Navegação principal">
             <a href="#como-funciona">Como funciona</a>
-            <a href="#para-quem-e">Para voce</a>
-            <a className="nav-cta" href="#lista">Lista de espera</a>
+            <a href="#anfitrioes">Para anfitriões</a>
+            <a href="#duvidas">E se…?</a>
+            <a className="nav-cta" href={playStoreUrl || appStoreUrl || '#lista'}>{isLaunched ? 'Baixar o app' : 'Avise-me'}</a>
           </nav>
         </header>
 
-        <div className="hero-copy shell" id="inicio">
-          <p className="eyebrow">NOVAS MESAS, NOVAS HISTORIAS</p>
-          <h1 id="hero-title">Experiencias gastronomicas para viver e criar.</h1>
-          <p className="hero-description">A Wellcome aproxima quem quer sair para comer de quem tem uma mesa, uma receita e vontade de receber.</p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="#lista">Quero entrar na lista</a>
-            <a className="text-link" href="#como-funciona">Entender a Wellcome <span aria-hidden="true">-&gt;</span></a>
+        <div className="hero-grid shell">
+          <div className="hero-copy">
+            <h1 id="hero-title">Tem lugar na&nbsp;mesa.</h1>
+            <p>Almoços, jantares e cafés na casa de quem gosta de cozinhar, perto de você. Escolha uma mesa, reserve sua vaga e chegue com fome.</p>
+            <StoreLinks />
           </div>
-        </div>
-
-        <div className="hero-note shell" aria-label="Mensagem de lancamento">
-          <span className="hero-note-mark" />
-          <p>Chegando para transformar um jantar em um encontro.</p>
-        </div>
-      </section>
-
-      <section className="statement-section shell" id="como-funciona" aria-labelledby="statement-title">
-        <p className="eyebrow">A CIDADE TEM MAIS SABOR QUANDO A GENTE SE ENCONTRA</p>
-        <div className="statement-grid">
-          <h2 id="statement-title">Nem restaurante. Nem rolê de sempre. Uma mesa aberta para a sua proxima boa historia.</h2>
-          <p>Na Wellcome, cada encontro junta comida de verdade, anfitrioes locais e pessoas com vontade de fazer algo diferente. Voce escolhe como quer chegar: para descobrir ou para receber.</p>
-        </div>
-      </section>
-
-      <section className="steps-section" aria-labelledby="steps-title">
-        <div className="shell">
-          <div className="section-heading">
-            <p className="eyebrow">SEM COMPLICAR O QUE JA E BOM</p>
-            <h2 id="steps-title">Do seu jeito, na sua cidade.</h2>
-          </div>
-          <ol className="steps-list">
-            {howItWorks.map(([number, title, description]) => (
-              <li key={number}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="audience-section shell" id="para-quem-e" aria-labelledby="audience-title">
-        <div className="section-heading audience-heading">
-          <p className="eyebrow">UMA PLATAFORMA, DUAS FORMAS DE PERTENCER</p>
-          <h2 id="audience-title">Venha para a mesa. Ou prepare a sua.</h2>
-        </div>
-        <div className="audience-grid">
-          <article className="audience-card discover-card">
-            <p className="card-index">PARA QUEM QUER IR</p>
-            <h3>Descubra lugares que nao aparecem no seu feed.</h3>
-            <p>Encontre jantares, almocos, cafes e experiencias criadas por gente de verdade perto de voce.</p>
-            <a className="text-link" href="#lista">Quero descobrir <span aria-hidden="true">-&gt;</span></a>
-          </article>
-          <article className="audience-card host-card">
-            <p className="card-index">PARA QUEM QUER RECEBER</p>
-            <h3>Transforme sua mesa em uma experiencia memoravel.</h3>
-            <p>Crie encontros com o seu menu, suas regras e o tipo de gente que voce quer conhecer.</p>
-            <a className="text-link" href="#lista">Quero receber <span aria-hidden="true">-&gt;</span></a>
-          </article>
-        </div>
-      </section>
-
-      <section className="product-section" aria-labelledby="product-title">
-        <div className="shell product-grid">
-          <div className="product-copy">
-            <p className="eyebrow eyebrow-light">UM CONVITE QUE CABE NO BOLSO</p>
-            <h2 id="product-title">A experiencia comeca antes do primeiro brinde.</h2>
-            <p>Veja detalhes, cardapio, anfitriao e o clima do encontro antes de reservar. Simples para quem participa, completo para quem recebe.</p>
-            <a className="button button-cream" href="#lista">Quero receber o convite</a>
-          </div>
-          <div className="phone-stage">
-            <div className="phone-frame">
-              <Image
-                src="/images/app-event.png"
-                alt="Tela do aplicativo Wellcome mostrando os detalhes de um evento"
-                width={260}
-                height={2067}
-                sizes="(max-width: 768px) 190px, 260px"
-              />
+          <div className="hero-visual">
+            <div className="hero-photo">
+              <Image src="/images/hero-table.png" alt="Seis pessoas rindo e dividindo pratos em uma mesa ao ar livre" fill priority sizes="(max-width: 760px) 100vw, 60vw" />
             </div>
-            <p className="phone-caption">Escolha com calma. Chegue com vontade.</p>
+            <Phone screen="explorar" alt="App Wellcome mostrando mesas perto de Florianópolis" className="hero-phone" priority />
           </div>
         </div>
       </section>
 
-      <section className="waitlist-section shell" id="lista" aria-labelledby="waitlist-title">
-        <div className="waitlist-copy">
-          <p className="eyebrow">A PRIMEIRA MESA E SUA</p>
-          <h2 id="waitlist-title">Entre antes. Encontre melhor.</h2>
-          <p>Deixe seu e-mail e conte como voce quer viver a Wellcome. Quando abrirmos as portas, a gente chama voce primeiro.</p>
+      <section className="sheet steps-section" id="como-funciona" aria-labelledby="steps-title">
+        <div className="shell">
+          <h2 id="steps-title">Da vontade de sair até a cadeira puxada</h2>
+          <Steps />
+          <p className="demo-note">Telas do app com eventos de exemplo.</p>
         </div>
-        <WaitlistForm />
       </section>
 
-      <footer className="site-footer shell">
-        <a className="wordmark footer-wordmark" href="#inicio">wellcome<span>.</span></a>
-        <p>Comida boa. Gente interessante. Uma cidade mais viva.</p>
-        <div className="footer-links" aria-label="Links institucionais">
-          <a href="/termos-de-uso">Termos de Uso</a>
-          <a href="/politica-de-privacidade">Privacidade</a>
-          <a href="/exclusao-de-conta">Excluir conta</a>
-          <a href="/protecao-wellcome">Proteção Wellcome</a>
-          <a href="mailto:wellcomeappdesenvolvedor@gmail.com">wellcomeappdesenvolvedor@gmail.com</a>
+      <section className="host-section" id="anfitrioes" aria-labelledby="host-title">
+        <div className="shell">
+          <div className="host-grid">
+            <div className="host-copy">
+              <h2 id="host-title">Receba em casa sem virar cobrador</h2>
+              <p className="lead">Você cozinha e recebe. O app junta as inscrições, cobra cada convidado e cuida da lista de espera.</p>
+              <dl>
+                {hostFeatures.map(([title, text]) => (
+                  <div key={title}>
+                    <dt>{title}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="host-phones">
+              <Phone screen="criar" alt="Primeira etapa da criação de um evento no app, com foto, título e descrição" />
+              <Phone screen="inscricoes" alt="Painel do anfitrião com receita, ocupação e uma inscrição paga aguardando aprovação" />
+            </div>
+          </div>
+
+          <div className="earnings" aria-labelledby="earnings-title">
+            <div className="earnings-copy">
+              <h3 id="earnings-title">Quanto rende a sua mesa?</h3>
+              <HostSimulator />
+              <p className="earnings-note">O dinheiro é liberado 24 horas depois do evento e você saca por Pix, a partir de R$ 50. Mesas gratuitas não pagam taxa.</p>
+            </div>
+            <Phone screen="carteira" alt="Carteira do anfitrião no app, com saldo disponível, saldo retido e chave Pix" className="earnings-phone" />
+          </div>
         </div>
-      </footer>
+      </section>
+
+      <section className="questions-section" id="duvidas" aria-labelledby="questions-title">
+        <div className="shell questions-grid">
+          <div className="questions-intro">
+            <h2 id="questions-title">E se…</h2>
+            <p>Sentar à mesa com gente nova pede regras claras. Estas valem para inscrições e pagamentos feitos dentro do app.</p>
+            <a className="text-link" href="/protecao-wellcome">Conheça a Proteção Wellcome</a>
+          </div>
+          <dl className="questions-list">
+            {questions.map(([question, answer]) => (
+              <div key={question}>
+                <dt>{question}</dt>
+                <dd>{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="closing" id="lista" aria-labelledby="closing-title">
+        <div className="shell closing-grid">
+          <div>
+            <h2 id="closing-title">{isLaunched ? 'Quer receber as novidades?' : 'Guardamos um lugar para você'}</h2>
+            <p>{isLaunched
+              ? 'Deixe seu e-mail e conte como quer usar o Wellcome.'
+              : 'Deixe seu e-mail e avisamos assim que o app estiver nas lojas. Conte também se você quer sentar, receber ou os dois.'}</p>
+          </div>
+          <WaitlistForm />
+        </div>
+        <footer className="site-footer shell">
+          <span className="wordmark">wellcome</span>
+          <nav aria-label="Links institucionais">
+            <a href="/termos-de-uso">Termos de uso</a>
+            <a href="/politica-de-privacidade">Privacidade</a>
+            <a href="/protecao-wellcome">Proteção Wellcome</a>
+            <a href="/exclusao-de-conta">Excluir conta</a>
+            <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+          </nav>
+        </footer>
+      </section>
     </main>
   );
 }
