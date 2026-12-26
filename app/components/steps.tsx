@@ -13,7 +13,7 @@ const steps = [
   {
     screen: 'cardapio',
     title: 'Leia o cardápio antes de decidir',
-    text: 'Entrada, prato e sobremesa, com as opções veganas e as adaptações que a casa aceita. Dá para conhecer quem vai cozinhar também.',
+    text: 'Entrada, prato e sobremesa, com as opções veganas e as adaptações que o anfitrião aceita. Dá para conhecer quem vai cozinhar também.',
     alt: 'Tela de um evento no app, com o cardápio completo e as opções alimentares',
   },
   {
@@ -32,7 +32,7 @@ const steps = [
     screen: 'ingresso',
     title: 'Mostre o QR Code e sente',
     text: 'Seu ingresso fica guardado no app. O anfitrião lê o código na chegada e a sua cadeira está garantida.',
-    alt: 'Ingresso no app, com data, endereço e QR Code de entrada',
+    alt: 'Ingresso no app, com data, local e QR Code de entrada',
   },
 ] as const;
 

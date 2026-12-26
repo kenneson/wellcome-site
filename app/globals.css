@@ -79,6 +79,17 @@ h2 { font-size: clamp(2.25rem, 5vw, 4rem); letter-spacing: -0.03em; line-height:
 .steps-frame .phone img { width: auto; height: 100%; }
 .demo-note { color: var(--ink-soft); font-size: 0.9rem; }
 
+/* Onde acontece */
+.places-section { background: var(--green); color: #fff; padding-block: var(--band); }
+.places-section :focus-visible { outline-color: #fff; }
+.places-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.places-intro h2 { max-width: 13ch; }
+.places-intro p { max-width: 31rem; font-size: 1.2rem; line-height: 1.5; }
+.places-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2.25rem); margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; }
+.places-list svg { display: block; width: 100%; height: auto; border-radius: 1.75rem; }
+.places-list h3 { margin-top: 1.25rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.places-list p { margin-top: 0.5rem; color: #dcece8; }
+
 /* Anfitriões */
 .host-section { background: var(--ink); color: #fff; padding-block: var(--band); }
 .host-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
@@ -178,6 +189,8 @@ h2 { font-size: clamp(2.25rem, 5vw, 4rem); letter-spacing: -0.03em; line-height:
 }
 
 @media (max-width: 760px) {
+  .places-intro, .places-list { grid-template-columns: minmax(0, 1fr); }
+  .places-list { gap: 2.25rem; }
   .steps { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
   .steps-stage { display: none; }
   .steps-list { display: grid; gap: 1.25rem; }

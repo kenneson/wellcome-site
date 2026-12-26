@@ -53,7 +53,7 @@ export function WaitlistForm() {
         <label htmlFor="waitlist-intent">O que você quer fazer?</label>
         <select id="waitlist-intent" name="intent" defaultValue="DISCOVER" disabled={status === 'submitting'}>
           <option value="DISCOVER">Sentar à mesa</option>
-          <option value="HOST">Receber em casa</option>
+          <option value="HOST">Organizar uma mesa</option>
           <option value="BOTH">Os dois</option>
         </select>
       </div>

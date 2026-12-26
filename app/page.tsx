@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { HostSimulator } from './components/host-simulator';
+import { Places } from './components/places';
 import { Phone } from './components/phone';
 import { Steps } from './components/steps';
 import { StoreLinks } from './components/store-links';
@@ -15,6 +16,7 @@ const hostFeatures = [
 const questions = [
   ['o anfitrião não aceitar minha inscrição?', 'O valor pago volta inteiro, pelo mesmo meio de pagamento.'],
   ['eu precisar cancelar?', 'Com 7 dias ou mais de antecedência, a devolução é integral. Com menos de 7 dias, é de metade do valor. Se o anfitrião ainda não aprovou, é sempre integral.'],
+  ['eu não quiser abrir a minha casa?', 'Não precisa. Use o salão do condomínio, um espaço alugado ou um lugar público que autorize o encontro.'],
   ['o anfitrião cancelar?', 'Todo mundo que pagou recebe a devolução integral.'],
   ['a mesa já estiver cheia?', 'Você entra na lista de espera, sem pagar nada. Quando abre uma vaga, a fila anda por ordem de chegada.'],
   ['eu não puder comer alguma coisa?', 'Anote no perfil e o anfitrião vê junto com a sua inscrição. Cada evento informa quais adaptações aceita.'],
@@ -32,6 +34,7 @@ export default function Home() {
           </a>
           <nav className="site-nav" aria-label="Navegação principal">
             <a href="#como-funciona">Como funciona</a>
+            <a href="#lugares">Onde acontece</a>
             <a href="#anfitrioes">Para anfitriões</a>
             <a href="#duvidas">E se…?</a>
             <a className="nav-cta" href={playStoreUrl || appStoreUrl || '#lista'}>{isLaunched ? 'Baixar o app' : 'Avise-me'}</a>
@@ -41,7 +44,7 @@ export default function Home() {
         <div className="hero-grid shell">
           <div className="hero-copy">
             <h1 id="hero-title">Tem lugar na&nbsp;mesa.</h1>
-            <p>Almoços, jantares e cafés na casa de quem gosta de cozinhar, perto de você. Escolha uma mesa, reserve sua vaga e chegue com fome.</p>
+            <p>Almoços, jantares e piqueniques perto de você, no salão do condomínio, em um espaço parceiro ou ao ar livre. Escolha uma mesa, reserve sua vaga e chegue com fome.</p>
             <StoreLinks />
           </div>
           <div className="hero-visual">
@@ -61,12 +64,22 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="places-section" id="lugares" aria-labelledby="places-title">
+        <div className="shell">
+          <div className="places-intro">
+            <h2 id="places-title">A mesa não precisa ser na sua casa</h2>
+            <p>Prefira lugares feitos para juntar gente. Você cadastra o endereço do evento, e só quem tem a participação confirmada vê o local exato.</p>
+          </div>
+          <Places />
+        </div>
+      </section>
+
       <section className="host-section" id="anfitrioes" aria-labelledby="host-title">
         <div className="shell">
           <div className="host-grid">
             <div className="host-copy">
-              <h2 id="host-title">Receba em casa sem virar cobrador</h2>
-              <p className="lead">Você cozinha e recebe. O app junta as inscrições, cobra cada convidado e cuida da lista de espera.</p>
+              <h2 id="host-title">Junte a turma sem virar cobrador</h2>
+              <p className="lead">Você escolhe o lugar e cozinha. O app junta as inscrições, cobra cada convidado e cuida da lista de espera.</p>
               <dl>
                 {hostFeatures.map(([title, text]) => (
                   <div key={title}>
