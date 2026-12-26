@@ -30,7 +30,7 @@ const sections = [
   {
     title: '4. Dados que podem ser mantidos',
     paragraphs: [
-      'Registros de pagamentos, reembolsos, saques, prevenção a fraude, suporte e auditoria podem ser conservados pelo período exigido por obrigações legais, regulatórias, fiscais ou para exercício de direitos.',
+      'Registros de pagamentos, reembolsos, saques, prevenção à fraude, suporte e auditoria podem ser conservados pelo período exigido por obrigações legais, regulatórias, fiscais ou para exercício de direitos.',
       'Quando a retenção for necessária, os dados ficam limitados à finalidade aplicável e deixam de ser usados para acesso normal à plataforma.',
     ],
   },
