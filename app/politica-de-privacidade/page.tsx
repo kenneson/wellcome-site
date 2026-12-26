@@ -9,8 +9,11 @@ const sections = [
   {
     title: '1. Dados que tratamos',
     paragraphs: [
-      'Podemos tratar dados de conta e contato, perfil, eventos, inscrições, localização informada, mensagens operacionais, registros de acesso, dados de cobrança e informações necessárias para verificação de identidade.',
-      'A verificação pode incluir fotos de documento e selfie. Dados completos de cartão são processados pelo provedor de pagamento e não devem ser armazenados pela Wellcome.',
+      'Conta e perfil: nome, e-mail, telefone, foto, cidade, bairro, idiomas, restrições alimentares e outras informações que você escolhe preencher.',
+      'Uso da plataforma: eventos, fotos de eventos, inscrições, respostas ao anfitrião, avaliações, denúncias, mensagens do chat, identificador do aparelho usado para enviar notificações e registros de acesso, como o endereço IP.',
+      'Localização: a cidade ou o endereço que você informa e, se você autorizar, a localização do aparelho, aproximada ou precisa. Ela serve para mostrar eventos perto de você e, quando você pede, preencher o endereço de um evento que está criando. O app só usa a localização enquanto está aberto, e você pode negar ou retirar a permissão e escolher a cidade manualmente.',
+      'Pagamentos e saques: nome, CPF ou CNPJ, telefone e endereço de cobrança, histórico de pagamentos, chave Pix, saldo e movimentações da carteira e pedidos de saque. Os dados completos do cartão são enviados ao provedor de pagamento, e a Wellcome guarda apenas o nome do titular, a bandeira, a validade, os quatro últimos dígitos e um código do provedor.',
+      'Verificação de identidade: fotos do documento e selfie, com comparação do rosto entre as duas imagens. É exigida para receber por eventos e sacar.',
     ],
   },
   {
@@ -23,7 +26,8 @@ const sections = [
   {
     title: '3. Compartilhamento',
     paragraphs: [
-      'Podemos compartilhar apenas os dados necessários com fornecedores de infraestrutura, autenticação, armazenamento, verificação de identidade, comunicação e pagamentos, incluindo Supabase, AWS e Asaas, além de autoridades quando houver obrigação legal.',
+      'Podemos compartilhar apenas os dados necessários com fornecedores de infraestrutura, autenticação, armazenamento, verificação de identidade, comunicação e pagamentos, incluindo Supabase (conta, banco de dados e arquivos), AWS (comparação facial), Asaas (pagamentos), Geoapify (busca de endereços), Google (mapas, login e notificações), Apple (login) e Expo (notificações), além de autoridades quando houver obrigação legal.',
+      'Outros usuários veem seu perfil público e o que você publica. O anfitrião vê sua inscrição e suas respostas. O endereço exato de um evento só aparece para quem foi autorizado a participar.',
       'Não vendemos dados pessoais. Fornecedores devem tratar os dados conforme suas finalidades contratadas e requisitos de segurança aplicáveis.',
     ],
   },
@@ -53,7 +57,7 @@ export default function PrivacyPolicyPage() {
       <section className="legal-hero shell" aria-labelledby="privacy-title">
         <p className="eyebrow">POLÍTICA DE PRIVACIDADE</p>
         <h1 id="privacy-title">Transparência sobre seus dados.</h1>
-        <p>Última atualização: 23 de agosto de 2026. Esta política explica como a Wellcome trata dados pessoais.</p>
+        <p>Última atualização: 26 de dezembro de 2026. Esta política explica como a Wellcome trata dados pessoais.</p>
       </section>
       <article className="legal-content shell">
         <div className="legal-notice">
